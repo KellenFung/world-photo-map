@@ -1,0 +1,292 @@
+/* CSS for the main page */
+
+
+/* The project color palette I want to use */
+:root {
+    --cream: #FFF1E7;
+    --sky-blue: #B5D2E6;
+    --steel-blue: #326080;
+    --umber: #805232;
+    --white: #fdfdfd;
+    --black: #1c1c1c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--black);
+}
+
+header {
+    background-color: var(--steel-blue);
+    color: var(--white);
+    padding: 24px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+main {
+    padding: 20px;
+}
+
+/* Leaflet map container */
+#map {
+    width: 100%;
+    height: 75vh;
+    border-radius: 8px;
+}
+
+/* main page */
+.explore-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.map-panel,
+.gallery-panel {
+    min-width: 0;
+}
+
+.gallery-panel {
+    background-color: var(--sky-blue);
+    border-radius: 8px;
+    padding: 20px;
+    height: 75vh;
+    overflow-y: auto;
+}
+
+.gallery-header {
+    margin-bottom: 20px;
+}
+
+.gallery-header h2 {
+    color: var(--steel-blue);
+    margin-bottom: 10px;
+}
+
+.gallery-header p {
+    line-height: 1.5;
+}
+
+#gallery-status {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--steel-blue);
+}
+/* main page end */
+
+/* the photo gallery grid */
+.photo-grid {
+    column-width: 160px;
+    column-gap: 6px;
+}
+
+.photo-item {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+
+    break-inside: avoid;
+
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    overflow: hidden;
+
+    cursor: pointer;
+}
+
+.photo-item img {
+    display: block;
+    width: 100%;
+
+    /* Preserve the original photograph proportions */
+    height: auto;
+
+}
+
+.photo-item:focus-visible {
+    outline: 3px solid var(--steel-blue);
+    outline-offset: 2px;
+}
+
+.photo-item:disabled {
+    cursor: default;
+}
+
+.photo-unavailable {
+    padding: 30px 10px;
+    text-align: center;
+    background-color: var(--cream);
+}
+/* the photo gallery grid end */
+
+
+/* photograph viewer when clicked */
+#photo-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(90vw, 900px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--white);
+    color: var(--black);
+    border: none;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+#photo-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+#dialog-image {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    background-color: var(--black);
+    border-radius: 6px;
+}
+
+.close-dialog {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--steel-blue);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.dialog-information {
+    padding-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.dialog-information h2 {
+    color: var(--steel-blue);
+    margin-bottom: 12px;
+}
+
+.dialog-information p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+/* photograph viewer when clicked end*/
+
+
+/* Adjust for screen sizes */
+@media (max-width: 900px) {
+
+    .explore-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 55vh;
+    }
+
+    .gallery-panel {
+        height: auto;
+        min-height: 250px;
+        overflow-y: visible;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .gallery-panel {
+        padding: 15px;
+    }
+}
+/* Adjust for screen sizes end*/
+
+
+/* Gallery filters */
+.gallery-filters {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--steel-blue);
+}
+
+.gallery-filters[hidden] {
+    display: none;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.filter-group label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--steel-blue);
+}
+
+.filter-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--steel-blue);
+    border-radius: 5px;
+    background-color: var(--white);
+    color: var(--black);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+#reset-filters {
+    display: block;
+    margin-top: 12px;
+    margin-left: auto;
+    padding: 7px 12px;
+    border: 1px solid var(--steel-blue);
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--steel-blue);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+#reset-filters:hover {
+    background-color: var(--steel-blue);
+    color: var(--white);
+}
+
+.filter-group select:focus-visible,
+#reset-filters:focus-visible {
+    outline: 2px solid var(--steel-blue);
+    outline-offset: 2px;
+}
+
+#gallery-status:not(:empty) {
+    margin-bottom: 12px;
+}
+/* Gallery filters end*/

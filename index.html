@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NYC Photography Map</title>
+
+    <!-- loads leaflet's css -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- the css -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>NYC Photography Map</h1>
+        <p>One location, countless perspectives.</p>
+    </header>
+
+    <main class="explore-layout">
+
+        <!-- Interactive map -->
+        <section class="map-panel" aria-label="Interactive map">
+            <div id="map"></div>
+        </section>
+
+        <!-- When you select a landmark gallery -->
+        <section class="gallery-panel" aria-label="Photography gallery">
+
+            <div class="gallery-header">
+
+                <h2 id="gallery-title">Explore NYC</h2>
+
+                <p id="gallery-description">
+                    Select a landmark on the map to explore
+                    its photography gallery.
+                </p>
+
+            </div>
+
+            <!-- Gallery filters -->
+            <div id="gallery-filters" class="gallery-filters" hidden>
+
+                <div class="filter-grid">
+
+                    <div class="filter-group">
+                        <label for="season-filter">Season</label>
+
+                        <select id="season-filter">
+                            <option value="">All Seasons</option>
+                            <option value="Spring">Spring</option>
+                            <option value="Summer">Summer</option>
+                            <option value="Fall">Fall</option>
+                            <option value="Winter">Winter</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="time-filter">Time of Day</label>
+
+                        <select id="time-filter">
+                            <option value="">All Times</option>
+                            <option value="Morning">Morning</option>
+                            <option value="Afternoon">Afternoon</option>
+                            <option value="Night">Night</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="weather-filter">Weather</label>
+
+                        <select id="weather-filter">
+                            <option value="">All Weather</option>
+                            <option value="Sunny">Sunny</option>
+                            <option value="Cloudy">Cloudy</option>
+                            <option value="Rainy">Rainy</option>
+                            <option value="Snowy">Snowy</option>
+                            <option value="Foggy">Foggy</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="perspective-filter">Perspective</label>
+
+                        <select id="perspective-filter">
+                            <option value="">All Perspectives</option>
+                            <option value="On-site">On-site</option>
+                            <option value="Off-site">Off-site</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button id="reset-filters" type="button">
+                    Reset filters
+                </button>
+
+            </div>
+
+            <!-- Loading, error and empty result messages -->
+            <p id="gallery-status" role="status"></p>
+
+            <!-- Image-only masonry gallery -->
+            <div id="photo-grid" class="photo-grid"></div>
+
+        </section>
+
+    </main>
+
+    <!-- when you click on a photo to look at it bigger -->
+    <dialog id="photo-dialog">
+
+        <button
+            id="close-photo-dialog"
+            class="close-dialog"
+            type="button"
+            aria-label="Close photograph"
+        >
+            &times;
+        </button>
+
+        <img id="dialog-image" alt="">
+
+        <div class="dialog-information">
+            <h2 id="dialog-title"></h2>
+            <div id="dialog-details"></div>
+        </div>
+
+    </dialog>
+
+    <!-- the leaflet js library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- main js -->
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

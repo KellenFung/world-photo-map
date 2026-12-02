@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Submit a Photograph | NYC Photography Map</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/submit.css">
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Submit a Photograph</h1>
+
+        <p>Share your perspective of New York City.</p>
+
+        <nav>
+            <a href="index.html">Explore Map</a>
+        </nav>
+    </header>
+
+    <main class="submission-page">
+
+        <p class="submission-intro">
+            Contribute a photograph of a New York City landmark.
+            All submissions are reviewed before being published.
+        </p>
+
+        <form id="submission-form">
+
+            <!-- Landmark information -->
+
+            <fieldset>
+                <legend>Landmark</legend>
+
+                <div class="form-group">
+                    <label for="submission-type">
+                        Landmark type
+                    </label>
+
+                    <select id="submission-type"
+                            name="submissionType"
+                            required>
+                        <option value="existing">
+                            Existing landmark
+                        </option>
+
+                        <option value="new">
+                            Suggest a new landmark
+                        </option>
+                    </select>
+                </div>
+
+                <div id="existing-landmark-fields">
+                    <div class="form-group">
+                        <label for="landmark-select">
+                            Select a landmark
+                        </label>
+
+                        <select id="landmark-select"
+                                name="landmarkId"
+                                required>
+                            <option value="">
+                                Select a landmark
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="new-landmark-fields" hidden>
+
+                    <div class="form-group">
+                        <label for="landmark-name">
+                            Landmark name
+                        </label>
+
+                        <input type="text"
+                               id="landmark-name"
+                               name="landmarkName"
+                               maxlength="80"
+                               disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="landmark-description">
+                            Landmark description (optional)
+                        </label>
+
+                        <textarea id="landmark-description"
+                                  name="landmarkDescription"
+                                  maxlength="500"
+                                  rows="3"
+                                  disabled></textarea>
+                    </div>
+
+                    <p>Click on the map to select the landmark's location.</p>
+
+                    <div id="submission-map"></div>
+
+                    <p id="coordinate-status" role="status">
+                        No location selected.
+                    </p>
+
+                    <input type="hidden"
+                           id="latitude"
+                           name="latitude"
+                           disabled>
+
+                    <input type="hidden"
+                           id="longitude"
+                           name="longitude"
+                           disabled>
+
+                </div>
+            </fieldset>
+
+            <!-- Photograph information -->
+
+            <fieldset>
+                <legend>Photograph</legend>
+
+                <div class="form-group">
+                    <label for="photo">
+                        Upload photograph
+                    </label>
+
+                    <input type="file"
+                           id="photo"
+                           name="photo"
+                           accept="image/jpeg,image/png,image/webp"
+                           aria-describedby="photo-help"
+                           required>
+
+                    <p id="photo-help" class="field-help">
+                        JPEG, PNG, or WebP. Maximum file size: 5 MB.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo-title">
+                        Title (optional)
+                    </label>
+
+                    <input type="text"
+                           id="photo-title"
+                           name="title"
+                           maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="photographer">
+                        Photographer (optional)
+                    </label>
+
+                    <input type="text"
+                           id="photographer"
+                           name="photographer"
+                           maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="photo-description">
+                        Description (optional)
+                    </label>
+
+                    <textarea id="photo-description"
+                              name="description"
+                              maxlength="500"
+                              rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="date-taken">
+                        Date taken (optional)
+                    </label>
+
+                    <input type="date"
+                           id="date-taken"
+                           name="dateTaken">
+                </div>
+            </fieldset>
+
+            <!-- Photograph classifications -->
+
+            <fieldset>
+                <legend>Classifications (optional)</legend>
+
+                <div class="form-group">
+                    <label for="season">Season</label>
+
+                    <select id="season" name="season">
+                        <option value="">Not specified</option>
+                        <option value="Spring">Spring</option>
+                        <option value="Summer">Summer</option>
+                        <option value="Fall">Fall</option>
+                        <option value="Winter">Winter</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="time-of-day">Time of day</label>
+
+                    <select id="time-of-day" name="timeOfDay">
+                        <option value="">Not specified</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                        <option value="Night">Night</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="weather">Weather</label>
+
+                    <select id="weather" name="weather">
+                        <option value="">Not specified</option>
+                        <option value="Sunny">Sunny</option>
+                        <option value="Cloudy">Cloudy</option>
+                        <option value="Rainy">Rainy</option>
+                        <option value="Snowy">Snowy</option>
+                        <option value="Foggy">Foggy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="perspective">Perspective</label>
+
+                    <select id="perspective" name="perspective">
+                        <option value="">Not specified</option>
+                        <option value="On-site">On-site</option>
+                        <option value="Off-site">Off-site</option>
+                    </select>
+
+                    <p class="field-help">
+                        On-site: taken at or within the landmark.
+                        Off-site: taken from another location
+                        looking toward the landmark.
+                    </p>
+                </div>
+            </fieldset>
+
+            <!-- Permission confirmation -->
+            <div class="permission-group">
+                <input type="checkbox"
+                       id="permission"
+                       name="permission"
+                       value="true"
+                       required>
+
+                <label for="permission">
+                    I confirm that I have permission to share
+                    this photograph.
+                </label>
+            </div>
+
+            <!-- Turnstile widget ADD THE SITE KEY HERE ______________________________________________________________________________________ -->
+            <div class="cf-turnstile"
+                data-sitekey="0x4AAAAAAGcDdJfPX47Kaiga"
+                data-response-field-name="turnstileToken">
+            </div>
+        
+            <button type="submit"
+                    id="submit-button"
+                    disabled>
+                Submit Photograph
+            </button>
+
+            <p id="submission-status" role="status">
+                Submissions are currently unavailable.
+            </p>
+
+        </form>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <script type="module" src="js/submit.js"></script>
+</body>
+</html>

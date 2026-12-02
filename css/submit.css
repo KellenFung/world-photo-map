@@ -1,0 +1,154 @@
+/* CSS for the submission page */
+
+
+
+/* Navigation */
+header nav {
+    margin-top: 15px;
+}
+
+header nav a {
+    color: var(--white);
+}
+/* Navigation end */
+
+
+/* Submission page */
+.submission-page {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.submission-intro {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+/* Submission page end */
+
+
+/* Form sections */
+#submission-form fieldset {
+    border: 1px solid var(--steel-blue);
+    border-radius: 6px;
+    background-color: var(--white);
+    padding: 20px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+#submission-form legend {
+    color: var(--steel-blue);
+    font-weight: bold;
+    padding: 0 8px;
+}
+/* Form sections end */
+
+
+/* Form fields */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--steel-blue);
+    border-radius: 5px;
+    background-color: var(--white);
+    color: var(--black);
+    font: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.field-help {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+/* Form fields end */
+
+
+/* Landmark map */
+#submission-map {
+    width: 100%;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+#coordinate-status {
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+/* Landmark map end */
+
+
+/* Permission checkbox */
+.permission-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.permission-group input {
+    margin-top: 4px;
+}
+/* Permission checkbox end */
+
+
+/* Submit button */
+#submit-button {
+    background-color: var(--steel-blue);
+    color: var(--white);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font: inherit;
+    cursor: pointer;
+}
+
+#submit-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#submission-status {
+    margin-top: 12px;
+    line-height: 1.5;
+}
+/* Submit button */
+
+/* Keyboard accessibility, make you able to tab to next field */
+#submission-form :focus-visible {
+    outline: 2px solid var(--steel-blue);
+    outline-offset: 2px;
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+    #submission-form fieldset {
+        padding: 15px;
+    }
+}
+
+/* Turnstile widget */
+.cf-turnstile {
+    margin-bottom: 20px;
+}
