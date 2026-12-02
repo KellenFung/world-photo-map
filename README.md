@@ -1,1 +1,1 @@
-# nyc-photo-map
+# world-photo-map
