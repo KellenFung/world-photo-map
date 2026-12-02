@@ -12,7 +12,9 @@ export default class SubmissionMapManager {
 
     // Initialize the map
     initialize() {
-        this.map = L.map(this.containerId).setView(
+        this.map = L.map(this.containerId, {
+            worldCopyJump: true
+        }).setView(
             [40.7128, -74.0060],
             11
         );
@@ -41,7 +43,9 @@ export default class SubmissionMapManager {
         }
 
         // callback allows our map class to communicate the selected coordinates without directly managing the submission form
-        this.onLocationSelect(latlng.lat, latlng.lng);
+        const wrappedLatlng = latlng.wrap();
+
+        this.onLocationSelect(wrappedLatlng.lat, wrappedLatlng.lng);
     }
 
     // Handle the hidden map container
