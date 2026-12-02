@@ -290,3 +290,31 @@ main {
     margin-bottom: 12px;
 }
 /* Gallery filters end*/
+
+
+/* Footer css*/
+.navigation-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 16px;
+    background-color: var(--white);
+    color: var(--steel-blue);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.navigation-button:hover {
+    background-color: var(--sky-blue);
+}
+
+footer {
+    background-color: var(--steel-blue);
+    color: var(--white);
+    padding: 15px;
+    text-align: center;
+}
+
+footer a {
+    color: var(--white);
+}
